@@ -470,6 +470,9 @@ compute_and_set_basis_change_matrix(signature_t *sig,
     ibz_to_digit_array(sig->mat_Bchall_can_to_B_chall[1][0], &(mat_Bchall_can_to_Bchall[1][0]));
     ibz_to_digit_array(sig->mat_Bchall_can_to_B_chall[1][1], &(mat_Bchall_can_to_Bchall[1][1]));
 
+    // Fix a canonical sign for the matrix (M and -M both verify; SUF-CMA, ePrint 2026/1305)
+    canonicalize_basis_change_matrix(sig->mat_Bchall_can_to_B_chall, (int)sig->backtracking);
+
     // Finalise the matrices
     ibz_mat_2x2_finalize(&mat_Bchall_can_to_Bchall);
     ibz_mat_2x2_finalize(&mat_Baux2_to_Baux2_can);

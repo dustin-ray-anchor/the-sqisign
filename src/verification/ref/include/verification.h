@@ -20,6 +20,13 @@
 typedef digit_t scalar_t[NWORDS_ORDER];
 typedef scalar_t scalar_mtx_2x2_t[2][2];
 
+/** @brief Rewrite the basis-change matrix into canonical sign form, in place
+ *  (negates all entries mod 2^N if needed). Constant time in the entries. */
+void canonicalize_basis_change_matrix(scalar_mtx_2x2_t mat, int backtracking);
+
+/** @brief Return 1 if the basis-change matrix is in canonical sign form, else 0. */
+int basis_change_matrix_is_canonical(const scalar_mtx_2x2_t mat, int backtracking);
+
 /** @brief Type for the signature
  *
  * @typedef signature_t

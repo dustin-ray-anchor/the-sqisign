@@ -321,6 +321,12 @@
 #define signature_from_bytes                            SQISIGN_NAMESPACE(signature_from_bytes)
 #define signature_to_bytes                              SQISIGN_NAMESPACE(signature_to_bytes)
 
+// Namespacing symbols exported from canonical.c:
+#undef canonicalize_basis_change_matrix
+#undef basis_change_matrix_is_canonical
+#define canonicalize_basis_change_matrix                SQISIGN_NAMESPACE(canonicalize_basis_change_matrix)
+#define basis_change_matrix_is_canonical                SQISIGN_NAMESPACE(basis_change_matrix_is_canonical)
+
 // Namespacing symbols exported from finit.c:
 #undef ibz_mat_2x2_finalize
 #undef ibz_mat_2x2_init

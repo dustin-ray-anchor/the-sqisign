@@ -4,8 +4,9 @@
 #include <encoded_sizes.h>
 #include <assert.h>
 
-// Check that the basis change matrix elements are canonical
-// representatives modulo 2^(SQIsign_response_length + 2).
+// Check that the basis change matrix elements are canonical representatives
+// modulo 2^(SQIsign_response_length + 2), and that the matrix is in canonical
+// sign form (SUF-CMA, ePrint 2026/1305; see basis_change_matrix_is_canonical()).
 static int
 check_canonical_basis_change_matrix(const signature_t *sig)
 {
@@ -24,6 +25,11 @@ check_canonical_basis_change_matrix(const signature_t *sig)
                 ret = 0;
             }
         }
+    }
+
+    // Reject non-canonical sign encodings (leading non-zero entry >= 2^(N-1)).
+    if (!basis_change_matrix_is_canonical(sig->mat_Bchall_can_to_B_chall, (int)sig->backtracking)) {
+        ret = 0;
     }
 
     return ret;

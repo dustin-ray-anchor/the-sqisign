@@ -2,6 +2,7 @@ set(SOURCE_FILES_VERIFICATION_GENERIC_REF
     ${LVLX_DIR}/common.c
     ${LVLX_DIR}/encode_verification.c
     ${LVLX_DIR}/verify.c
+    ${LVLX_DIR}/canonical.c
 )
 
 add_library(${LIB_VERIFICATION_${SVARIANT_UPPER}} STATIC ${SOURCE_FILES_VERIFICATION_GENERIC_REF})

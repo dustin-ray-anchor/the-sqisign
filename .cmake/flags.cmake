@@ -31,6 +31,12 @@ else()
 		set(STRICT_OPTIONS_C "${STRICT_OPTIONS_C} -O3")
 	endif()
 	set(STRICT_OPTIONS_C "${STRICT_OPTIONS_C} -std=c11 -Wno-error=strict-prototypes -fvisibility=hidden -funroll-loops -Wno-error=implicit-function-declaration -Wno-error=attributes")
+	# GCC's -O3 -Wstringop-overflow false-positives on the canonical.c matrix reads
+	# (bug fires at link time / LTRANS, so it can only be demoted at link scope).
+	# Kept as a visible warning, not disabled.
+	if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+		set(STRICT_OPTIONS_C "${STRICT_OPTIONS_C} -Wno-error=stringop-overflow")
+	endif()
 	if(CMAKE_C_COMPILER_ID MATCHES "Clang")
 		set(STRICT_OPTIONS_CPP "${STRICT_OPTIONS_CPP} -Wno-error=unknown-warning-option -Qunused-arguments -Wno-tautological-compare")
 		set(STRICT_OPTIONS_CPP "${STRICT_OPTIONS_CPP} -Wno-pass-failed")
